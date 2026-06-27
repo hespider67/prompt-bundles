@@ -1,0 +1,5 @@
+# Prompt bundle settings.
+[prompt]
+symbol = ">"
+show_git = true
+show_exit = true
