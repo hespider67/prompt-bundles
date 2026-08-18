@@ -2,7 +2,10 @@
 
 prompt_bundle_git_branch() {
   local branch
-  branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || return 0
+  branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || branch=""
+  if [[ -z $branch ]]; then
+    branch=$(git rev-parse --short HEAD 2>/dev/null) || branch=""
+  fi
   [[ -n $branch ]] || return 0
   printf '%s\n' "$branch"
 }
