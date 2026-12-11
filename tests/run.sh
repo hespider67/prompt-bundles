@@ -23,6 +23,10 @@ out=$(prompt_bundle_exit_segment 7)
 [[ $out == *"[7]"* ]] || fail "exit segment"
 pass "exit segment"
 
+out=$(prompt_bundle_exit_segment 0)
+[[ -z $out ]] || fail "zero exit segment"
+pass "zero exit segment"
+
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 git -C "$tmp" init -q
